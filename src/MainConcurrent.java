@@ -38,7 +38,6 @@ public class MainConcurrent {
         List<Thread> threads = new ArrayList<>();
 
         for (Voiture v : participants) {
-            v.reinitialiserDistance();
             Thread t = new Thread(new VoitureRunnable(v, course, 500));
             threads.add(t);
             t.start();
@@ -66,7 +65,6 @@ public class MainConcurrent {
         ExecutorService pool = Executors.newFixedThreadPool(3);
 
         for (Voiture v : participants) {
-            v.reinitialiserDistance();
             pool.submit(new VoitureRunnable(v, course, 500));
         }
 
