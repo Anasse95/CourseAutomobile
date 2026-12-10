@@ -16,5 +16,16 @@ pipeline {
                 sh 'java -cp out Main'
             }
         }
+        stage('Image Docker') {
+            steps {
+                sh 'docker build -t course-automobile .'
+            }
+        }
+        stage('Conteneur') {
+            steps {
+                sh 'docker rm -f course-automobile || true'
+                sh 'docker run --name course-automobile course-automobile'
+            }
+        }
     }
 }
