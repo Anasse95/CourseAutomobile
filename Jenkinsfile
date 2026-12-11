@@ -13,7 +13,7 @@ pipeline {
         }
         stage('Tests') {
             steps {
-                sh 'java -cp out Main'
+                sh 'java -cp out ConsoleCourse --auto'
             }
         }
         stage('Image Docker') {
