@@ -28,6 +28,12 @@ question 2 : Le Jenkinsfile décrit le pipeline sous forme de code à la racine 
 
 question 3 : Pour ne jamais déployer une version qui contient une erreur. Si un test échoue, le pipeline s'arrête avant le déploiement.
 
+## Exercice 3 - Question 1 : image et conteneur
+
+Commandes : docker build -t course-automobile . puis docker run --name course-automobile course-automobile
+
+![Construction de l'image](04-docker-build.png)
+
 ## Exercice 3 - Question 2
 
 question 1 : Une image est un modèle figé qui contient l'application et tout ce qu'il lui faut. Un conteneur est une instance de cette image en cours d'exécution.
@@ -35,6 +41,12 @@ question 1 : Une image est un modèle figé qui contient l'application et tout c
 question 2 : Le Dockerfile est la recette qui décrit la construction de l'image : image de base, fichiers copiés, compilation, commande de lancement.
 
 question 3 : Docker garantit le même environnement partout (même version de Java, mêmes fichiers), isole l'application de la machine hôte et rend le déploiement reproductible.
+
+## Exercice 4 - Question 1 : exploitation
+
+Commandes : docker ps -a, docker logs course-automobile, docker inspect course-automobile --format='{{.State.ExitCode}}'. Le conteneur est arrêté normalement (Exited (0)), les logs affichent la sortie de la simulation et le code de sortie est 0.
+
+![Image construite, conteneur, logs et code de sortie](05-docker-run-exploitation.png)
 
 ## Exercice 4 - Question 2
 
