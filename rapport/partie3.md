@@ -4,9 +4,11 @@
 
 Le 7/12, trois commits ont été faits directement sur main depuis le site GitHub (ajout du PDF de P1), sans branche ni pull request. Nous l'avons repéré avec git log origin/main, qui affiche l'auteur et la date de chaque commit. Aucun code n'a été touché. Nous n'avons pas réécrit l'historique, pour ne pas effacer ce travail. Pour éviter que ça recommence, nous avons créé une règle « Protection main » : une pull request est obligatoire, et les force push comme la suppression de la branche sont interdits. Règle du groupe : chacun travaille sur sa branche, fait une pull request vers develop, et seule une version validée passe dans main.
 
-[Capture : 01-git-log-main.png]
-[Capture : 02-protection-main-haut.png]
-[Capture : 03-protection-main-regles.png]
+![Historique de main](01-git-log-main.png)
+
+![Règle de protection : nom et statut](02-protection-main-haut.png)
+
+![Règle de protection : règles actives](03-protection-main-regles.png)
 
 ## Exercice 1 - Question 2
 
