@@ -18,3 +18,26 @@ question 3 : Les branches permettent à chaque membre de travailler en parallèl
 
 question 4 : Git est un logiciel de gestion de versions installé sur la machine : il enregistre l'historique des modifications du code et fonctionne en local, sans connexion. GitHub est une plateforme en ligne qui héberge des dépôts Git et ajoute des outils de collaboration : pull requests, gestion des accès, tableau de suivi (Projects) et issues.
 
+## Exercice 2 - Question 2
+
+question 1 : L'intégration continue compile et teste automatiquement chaque modification poussée. La livraison continue produit en plus une version prête à être déployée, dont la mise en production se décide à la main. Le déploiement continu met automatiquement en production chaque version qui passe tous les tests.
+
+question 2 : Le Jenkinsfile décrit le pipeline sous forme de code à la racine du dépôt. Il est versionné et relu comme le reste du code.
+
+question 3 : Pour ne jamais déployer une version qui contient une erreur. Si un test échoue, le pipeline s'arrête avant le déploiement.
+
+## Exercice 3 - Question 2
+
+question 1 : Une image est un modèle figé qui contient l'application et tout ce qu'il lui faut. Un conteneur est une instance de cette image en cours d'exécution.
+
+question 2 : Le Dockerfile est la recette qui décrit la construction de l'image : image de base, fichiers copiés, compilation, commande de lancement.
+
+question 3 : Docker garantit le même environnement partout (même version de Java, mêmes fichiers), isole l'application de la machine hôte et rend le déploiement reproductible.
+
+## Exercice 4 - Question 2
+
+question 1 : Deploy met en place la nouvelle version (construction de l'image et lancement du conteneur). Operate vérifie qu'elle tourne correctement (état du conteneur, code de sortie). Monitor observe son fonctionnement dans le temps grâce aux logs, pour détecter les erreurs.
+
+question 2 : Les logs gardent la trace de ce qui s'est passé. Ils permettent de retrouver où et pourquoi une erreur s'est produite, sans devoir reproduire le problème (utilisation pour l'incident sur main).
+
+question 3 : Non. Notre conteneur lance une simulation qui se termine quand la course est finie : il s'arrête normalement, avec le code de sortie 0. Ce n'est un échec que si le code de sortie est différent de 0.
