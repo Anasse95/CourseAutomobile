@@ -48,6 +48,10 @@ Commandes : docker ps -a, docker logs course-automobile, docker inspect course-a
 
 ![Image construite, conteneur, logs et code de sortie](05-docker-run-exploitation.png)
 
+![Pipeline Jenkins de bout en bout](06-jenkins-pipeline-stages.png)
+
+![Console du build : simulation et SUCCESS](07-jenkins-console-success.png)
+
 ## Exercice 4 - Question 2
 
 question 1 : Deploy met en place la nouvelle version (construction de l'image et lancement du conteneur). Operate vérifie qu'elle tourne correctement (état du conteneur, code de sortie). Monitor observe son fonctionnement dans le temps grâce aux logs, pour détecter les erreurs.
