@@ -4,9 +4,9 @@
 
 Le dépôt GitHub CourseAutomobile a été créé dès le début du projet. Il contient deux branches principales : main, qui ne reçoit que les versions validées, et develop, la branche d'intégration. Chaque tâche est développée sur une branche dédiée (par exemple feat/structure-projet, feat/jenkinsfile, feat/dockerfile, feat/concurrence, docs/p1-analyse-uml), puis fusionnée dans develop par une pull request. Chaque membre fait ses propres commits, avec des messages qui décrivent la modification. Les tâches sont suivies dans un tableau GitHub Projects (Todo, In Progress, Done), avec un responsable et une échéance par tâche.
 
-[Capture à ajouter : historique des branches avec git log --oneline --graph --all]
+![Historique des branches (git log --oneline --graph --all)](08-git-graph.png)
 
-[Capture à ajouter : tableau GitHub Projects, vue Kanban]
+![Tableau GitHub Projects, vue Kanban](09-projects-kanban.png)
 
 ## Exercice 1 - Question 1 : incident sur main
 
@@ -34,9 +34,13 @@ Le Jenkinsfile, placé à la racine du dépôt, décrit un pipeline déclaratif.
 
 Le job est un Multibranch Pipeline : Jenkins crée un job pour chaque branche qui contient un Jenkinsfile. Le déclenchement automatique utilise pollSCM('H/5 * * * *') : Jenkins vérifie le dépôt environ toutes les 5 minutes et lance un build à chaque nouveau commit. Jenkins tourne en local et n'est pas joignable depuis Internet, donc un webhook GitHub n'est pas possible.
 
-[Capture à ajouter : exécution en échec (test volontairement cassé)]
+Pour vérifier que le pipeline bloque bien une version cassée, nous avons créé la branche test/echec-jenkins et y avons introduit une erreur volontaire dans Voiture.java. Le build #1 échoue à l'étape Compilation : javac signale l'erreur, les étapes Tests, Image Docker et Conteneur sont ignorées et le build se termine en FAILURE. Après correction du fichier, le build #2 passe toutes les étapes et se termine en SUCCESS.
 
-[Capture à ajouter : exécution réussie après correction]
+![Build #1 : erreur de compilation, étapes suivantes ignorées](10-jenkins-echec.png)
+
+![Build #1 : vue des étapes](10b-jenkins-echec-etapes.png)
+
+![Build #1 en échec puis build #2 réussi après correction](11-jenkins-reussite.png)
 
 ## Exercice 2 - Question 2
 
@@ -54,9 +58,11 @@ Commandes : docker build -t course-automobile . puis docker run --name course-au
 
 Dans le pipeline Jenkins, les étapes Image Docker (docker build) et Conteneur (docker run) ne s'exécutent qu'après la réussite de la compilation et des tests (voir la capture du pipeline dans l'exercice 4). L'application fonctionne après le déploiement : le conteneur affiche la course, le classement et le gagnant, puis s'arrête avec le code 0.
 
-[Capture à ajouter : tag v1.0.0]
-
 ![Construction de l'image](04-docker-build.png)
+
+Une fois la version validée par le pipeline, develop a été fusionnée dans main par la pull request #45, puis cette version a été marquée avec le tag annoté v1.0.0 (git tag -a v1.0.0 -m "Version stable 1.0.0", puis git push origin v1.0.0).
+
+![Tag v1.0.0 sur main](12-tag-v1.0.0.png)
 
 ## Exercice 3 - Question 2
 
