@@ -13,6 +13,7 @@ pipeline {
         }
         stage('Tests') {
             steps {
+                sh 'java -cp out TestCourse'
                 sh 'java -cp out ConsoleCourse --auto'
             }
         }
