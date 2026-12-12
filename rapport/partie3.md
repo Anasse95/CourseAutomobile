@@ -30,9 +30,13 @@ question 4 : Git est un logiciel de gestion de versions installé sur la machine
 
 ## Exercice 2 - Question 1 : mise en œuvre
 
-Le Jenkinsfile, placé à la racine du dépôt, décrit un pipeline déclaratif. Jenkins récupère les sources sur GitHub (Checkout SCM), compile le projet avec javac -d out src/*.java (étape Compilation), puis exécute les tests (étape Tests). Chaque commande est lancée avec sh : si elle renvoie un code d'erreur, l'étape passe en échec et le pipeline s'arrête, donc rien n'est déployé.
+Le Jenkinsfile, placé à la racine du dépôt, décrit un pipeline déclaratif. Jenkins récupère les sources sur GitHub (Checkout SCM), compile le projet avec javac -d out src/*.java (étape Compilation), puis exécute les tests automatisés (étape Tests). Chaque commande est lancée avec sh : si elle renvoie un code d'erreur, l'étape passe en échec et le pipeline s'arrête, donc rien n'est déployé.
 
 Le job est un Multibranch Pipeline : Jenkins crée un job pour chaque branche qui contient un Jenkinsfile. Le déclenchement automatique utilise pollSCM('H/5 * * * *') : Jenkins vérifie le dépôt environ toutes les 5 minutes et lance un build à chaque nouveau commit. Jenkins tourne en local et n'est pas joignable depuis Internet, donc un webhook GitHub n'est pas possible.
+
+L'étape Tests lance d'abord java -cp out TestCourse, un programme de vérification écrit par P2 qui exécute cinq tests automatisés sur la version séquentielle de la partie 1 : création d'une voiture et d'une course, progression tour par tour avec distance plafonnée, détection de l'arrivée, validation des données (vitesse nulle, distance négative, moins de deux voitures, identifiant en double) et cohérence du classement avec la règle de départage. Le programme renvoie un code de sortie non nul si un test échoue, ce qui arrête le pipeline avant la construction de l'image. Les tests ne lancent aucun thread : ils ne dépendent donc pas de l'ordonnancement. L'étape lance ensuite la simulation en mode automatique.
+
+![Étape Tests : les cinq tests automatisés réussis](13-jenkins-tests.png)
 
 Pour vérifier que le pipeline bloque bien une version cassée, nous avons créé la branche test/echec-jenkins et y avons introduit une erreur volontaire dans Voiture.java. Le build #1 échoue à l'étape Compilation : javac signale l'erreur, les étapes Tests, Image Docker et Conteneur sont ignorées et le build se termine en FAILURE. Après correction du fichier, le build #2 passe toutes les étapes et se termine en SUCCESS.
 
