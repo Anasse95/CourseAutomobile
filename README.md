@@ -63,3 +63,4 @@ Le job est un Multibranch Pipeline : chaque branche qui contient le Jenkinsfile 
 | P2 | Java séquentiel | Ayoub Ouajjou |
 | P3 | Programmation concurrente | Kader Cherfaoui |
 | P4 | DevOps (Git, Jenkins, Docker) | Anasse Bouydarne |
+Démonstration du pipeline
